@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Gayrimenkul</title>
+    <!-- Google Fonts ve İkonlar için FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Temel Ayarlar ve Sıfırlama --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Koyu, modern lacivert arka plan */
+            color: #f8fafc;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- Kart Tasarımı --- */
+        .card {
+            background: rgba(30, 41, 59, 0.7); /* Yarı şeffaf cam efekti */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- Logo / Başlık Alanı --- */
+        .logo-container {
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            color: #fbbf24; /* Gold tonu */
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        /* --- Çizgi Ayracı --- */
+        .divider {
+            height: 2px;
+            width: 60px;
+            background: #fbbf24;
+            margin: 25px auto;
+            border-radius: 2px;
+        }
+
+        /* --- İletişim Bilgileri --- */
+        .info-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item i {
+            font-size: 1.3rem;
+            color: #fbbf24;
+            margin-right: 20px;
+            margin-top: 3px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .info-text h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .info-text p, .info-text a {
+            font-size: 1rem;
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        .info-text a:hover {
+            color: #fbbf24;
+            text-decoration: underline;
+        }
+
+        /* --- Buton (Hızlı İletişim) --- */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            width: 100%;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+        }
+
+        .cta-btn:hover {
+            background: #f59e0b;
+            transform: scale(1.02);
+        }
+
+        .cta-btn i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Animasyonlar --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- Mobil Uyum --- */
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .info-text p, .info-text a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Üst Başlık & Logo Bölümü -->
+        <div class="logo-container">
+            <i class="fa-solid fa-hotel logo-icon"></i>
+            <h1>Nova Gayrimenkul</h1>
+            <div class="subtitle">Yatırım & Danışmanlık</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Bilgi Listesi -->
+        <ul class="info-list">
+            <!-- Adres -->
+            <li class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div class="info-text">
+                    <h3>Adres</h3>
+                    <p>Irmak Mh. Hasan Güven Cd. No: 69 B<br>Gaziemir / İzmir</p>
+                </div>
+            </li>
+
+            <!-- Telefon -->
+            <li class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div class="info-text">
+                    <h3>Telefon</h3>
+                    <!-- Telefon numarasını buradaki +90... alanına yazabilirsin -->
+                    <a href="tel:+905551234567">+90 (546) 473 51 85</a>
+                </div>
+            </li>
+
+            <!-- E-posta -->
+            <li class="info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div class="info-text">
+                    <h3>E-Posta</h3>
+                    <!-- E-posta adresini buraya yazabilirsin -->
+                    <a href="mailto:info@novagayrimenkul.com">novagayrimenkul04@gmail.com</a>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Hızlı Arama Butonu -->
+        <!-- Telefon numarasını "tel:" kısmından sonra boşluksuz yazmayı unutma -->
+        <a href="tel:+905464735185" class="cta-btn">
+            <i class="fa-solid fa-phone-volume"></i> Hemen Ara
+        </a>
+    </div>
+
+</body>
+</html>
